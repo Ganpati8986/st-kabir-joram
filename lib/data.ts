@@ -20,7 +20,7 @@ export const school = {
   principal: {
     name: "Archana Gupta",
     role: "Principal",
-    // photo: "/images/kabir-pri.png", // e.g. "/images/principal.jpg"
+    photo: "/images/kabir-pr.png", // e.g. "/images/principal.jpg"
     // Sample message. Replace with the principal's own words.
     message: [
       "Dear Parents and Students, welcome to St. Kabir Seminary! I believe that every child has unique abilities and unlimited potential. Our goal is to create a learning environment where students grow academically, develop good values, and build confidence.",
@@ -331,7 +331,7 @@ export const leaders = [
     tab: "Principal",
     name: school.principal.name,
     role: "Principal",
-    // photo: school.principal.photo,
+    photo: school.principal.photo,
     about: "",
     message: school.principal.message,
   },
@@ -340,7 +340,7 @@ export const leaders = [
     tab: "Director",
     name: "Pushpakant Sah",
     role: "Director",
-    // photo: "/images/kabir-dir.png",
+    photo: "/images/kabi-dir.png",
 
     about: "",
     message: [
