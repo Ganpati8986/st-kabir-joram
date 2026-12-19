@@ -2,11 +2,13 @@
   "name": "school-website",
   "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
+"scripts": {
+  "dev": "next dev",
+  "build": "opennextjs-cloudflare build",
+  "start": "next start",
+  "deploy": "opennextjs-cloudflare deploy",
+  "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
+},
   "dependencies": {
     "@opennextjs/cloudflare": "^1.21.2",
     "framer-motion": "^11.11.1",
