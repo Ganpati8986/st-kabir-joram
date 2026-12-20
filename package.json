@@ -1,14 +1,16 @@
+
 {
   "name": "school-website",
   "version": "1.0.0",
   "private": true,
-"scripts": {
-  "dev": "next dev",
-  "build": "npm run build",
-  "start": "next start",
-  "deploy": "npx wrangler deploy",
-  "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
-},
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+  },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.21.2",
     "framer-motion": "^11.11.1",
