@@ -17,6 +17,7 @@ export default function PrincipalDesk() {
             <p className="font-display text-xl font-bold text-brand-deep">{p.name}</p>
             <p className="text-ink/70">{p.role}</p>
           </div> */}
+           {/* <div className="mt-8 border-l-4 border-accent pl-4"> */}
         </Reveal>
         <div className="md:col-span-8">
           <SectionTitle title="Principal's Desk" />
