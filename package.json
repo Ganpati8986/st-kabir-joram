@@ -4,9 +4,9 @@
   "private": true,
 "scripts": {
   "dev": "next dev",
-  "build": "opennextjs-cloudflare build",
+  "build": "npm run build",
   "start": "next start",
-  "deploy": "opennextjs-cloudflare deploy",
+  "deploy": "npx wrangler deploy",
   "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
 },
   "dependencies": {
