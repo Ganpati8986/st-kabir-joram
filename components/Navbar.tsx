@@ -16,6 +16,61 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+const svgProps = {
+  width: 16,
+  height: 16,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+/* Icon for each top-level menu item, matched by label */
+const menuIcons: Record<string, ReactNode> = {
+  Home: (
+    <svg {...svgProps}>
+      <path d="M3 11l9-8 9 8" />
+      <path d="M5 10v10h14V10" />
+    </svg>
+  ),
+  "About Us": (
+    <svg {...svgProps}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+    </svg>
+  ),
+  "The School": (
+    <svg {...svgProps}>
+      <path d="M3 21h18" />
+      <path d="M5 21V7l7-4 7 4v14" />
+      <path d="M9 21v-6h6v6" />
+    </svg>
+  ),
+  "Notice Board": (
+    <svg {...svgProps}>
+      <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+      <path d="M13.7 21a2 2 0 01-3.4 0" />
+    </svg>
+  ),
+  Achievements: (
+    <svg {...svgProps}>
+      <path d="M8 21h8M12 17v4" />
+      <path d="M7 4h10v5a5 5 0 01-10 0V4z" />
+      <path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3" />
+    </svg>
+  ),
+  Gallery: (
+    <svg {...svgProps}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.5" />
+      <path d="M21 15l-5-5L5 21" />
+    </svg>
+  ),
+};
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
@@ -137,7 +192,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile drawer */}
-      <AnimatePresence>
+         <AnimatePresence>
         {drawer && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setDrawer(false)} className="fixed inset-0 z-[60] bg-black/60 lg:hidden" />
@@ -152,35 +207,75 @@ export default function Navbar() {
                   <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
                 </button>
               </div>
+
               <ul className="border-t border-white/15">
                 {menu.map((m) => (
                   <li key={m.label} className="border-b border-white/15">
                     {m.children ? (
                       <>
-                        <button type="button" aria-expanded={mobileOpen === m.label} onClick={() => setMobileOpen(mobileOpen === m.label ? null : m.label)}
-                          className={`flex w-full items-center justify-between px-5 py-4 text-sm font-extrabold uppercase tracking-[0.1em] ${isActive(m) ? "text-accent" : ""}`}>
-                          {m.label}<Chevron open={mobileOpen === m.label} />
+                        <button
+                          type="button"
+                          aria-expanded={mobileOpen === m.label}
+                          onClick={() => setMobileOpen(mobileOpen === m.label ? null : m.label)}
+                          className={`flex w-full items-center justify-between px-5 py-4 text-sm font-extrabold uppercase tracking-[0.1em] ${isActive(m) ? "text-accent" : ""}`}
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="grid h-7 w-7 place-items-center rounded-md bg-white/10 text-accent">{menuIcons[m.label]}</span>
+                            {m.label}
+                          </span>
+                          <Chevron open={mobileOpen === m.label} />
                         </button>
                         <AnimatePresence initial={false}>
                           {mobileOpen === m.label && (
                             <motion.ul initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.35, ease }} className="overflow-hidden bg-black/15">
                               {m.children.map((c) => (
-                                <li key={c.href}><Link href={c.href} className="block px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-white/90">{c.label}</Link></li>
+                                <li key={c.href}>
+                                  <Link href={c.href} className="block px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-white/90">{c.label}</Link>
+                                </li>
                               ))}
                             </motion.ul>
                           )}
                         </AnimatePresence>
                       </>
                     ) : (
-                      <Link href={m.href} className={`block px-5 py-4 text-sm font-extrabold uppercase tracking-[0.1em] ${isActive(m) ? "text-accent" : ""}`}>{m.label}</Link>
+                      <Link href={m.href} className={`flex items-center gap-3 px-5 py-4 text-sm font-extrabold uppercase tracking-[0.1em] ${isActive(m) ? "text-accent" : ""}`}>
+                        <span className="grid h-7 w-7 place-items-center rounded-md bg-white/10 text-accent">{menuIcons[m.label]}</span>
+                        {m.label}
+                      </Link>
                     )}
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto space-y-2 border-t border-white/15 p-5 text-sm text-white/85">
-                <p className="leading-relaxed">{school.address}</p>
-                <p>{school.phone}</p>
-                <p className="break-all">{school.email}</p>
+
+              <div className="mt-auto space-y-3 border-t border-white/15 p-5 text-sm text-white/85">
+                <div className="flex items-start gap-3 leading-relaxed">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white/10">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F4B400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                      <circle cx="12" cy="9.5" r="2.5" />
+                    </svg>
+                  </span>
+                  <span className="pt-1">{school.address}</span>
+                </div>
+
+                <a href={`tel:${school.phone.replace(/\s/g, "")}`} className="flex items-center gap-3">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white/10">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F4B400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+                    </svg>
+                  </span>
+                  <span>{school.phone}</span>
+                </a>
+
+                <a href={`mailto:${school.email}`} className="flex items-center gap-3 break-all">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-white/10">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F4B400" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="M2 6l10 7 10-7" />
+                    </svg>
+                  </span>
+                  <span>{school.email}</span>
+                </a>
               </div>
             </motion.aside>
           </>
