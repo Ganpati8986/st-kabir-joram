@@ -1,9 +1,8 @@
 "use client";
-
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
 import { menu, school, type MenuItem } from "@/lib/data";
 import { ease } from "@/lib/motion";
 import NameTiles from "./NameTiles";
